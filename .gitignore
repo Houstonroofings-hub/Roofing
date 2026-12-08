@@ -1,0 +1,19 @@
+node_modules/
+.next/
+.open-next/
+.wrangler/
+out/
+.env
+.env.local
+.env.*.local
+.dev.vars
+npm-debug.log*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# Keep raw local source/proofreading drafts out of Git pushes
+image/
+Final logo.jpg
+Houston-Roofing-Full-Website-Visual.pdf
+Houston-Roofing-Website-Proofreading-Pack.pdf

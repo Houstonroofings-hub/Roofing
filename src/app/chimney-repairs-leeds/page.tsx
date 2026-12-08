@@ -1,0 +1,21 @@
+import { notFound } from "next/navigation";
+import { getServiceBySlug } from "@/data/services";
+import { buildPageMetadata } from "@/lib/seo";
+import { ServicePageTemplate } from "@/components/ServicePageTemplate";
+
+const SLUG = "chimney-repairs-leeds";
+const service = getServiceBySlug(SLUG);
+
+export const metadata = service
+  ? buildPageMetadata({
+      title: service.seoTitle,
+      description: service.seoDescription,
+      path: service.href,
+      image: service.heroImage,
+    })
+  : {};
+
+export default function ChimneyRepairsLeedsPage() {
+  if (!service) notFound();
+  return <ServicePageTemplate service={service} />;
+}

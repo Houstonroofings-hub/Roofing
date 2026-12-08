@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 90" fill="none">
+  <!-- Concept 1: Heritage Gable & Slate Monogram -->
+  <rect x="6" y="13" width="64" height="64" rx="4" fill="#172A3A"/>
+  <!-- Outer pitched roof with gold ridge -->
+  <path d="M16 46L38 25L60 46" stroke="#D9A441" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Inner slate course -->
+  <path d="M23 53L38 39L53 53" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="square"/>
+  <!-- Chimney flue accent -->
+  <rect x="47" y="25" width="6" height="10" fill="#D9A441"/>
+  <!-- Baseline -->
+  <line x1="20" y1="62" x2="56" y2="62" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Wordmark -->
+  <text x="86" y="46" font-family="Manrope, 'Avenir Next', 'Segoe UI', sans-serif" font-weight="800" font-size="25" letter-spacing="0.5" fill="#172A3A">HOUSTON</text>
+  <text x="87" y="66" font-family="Inter, 'Segoe UI', sans-serif" font-weight="600" font-size="12" letter-spacing="4.2" fill="#525D66">ROOFING · LEEDS</text>
+</svg>
