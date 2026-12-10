@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { business } from "@/config/business";
 import { getStoredConsent, subscribeConsent } from "@/lib/analytics";
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "";
+const GA_ID = business.gaMeasurementId;
 const CF_TOKEN = business.cloudflareAnalyticsToken;
 
 export function AnalyticsLoader() {

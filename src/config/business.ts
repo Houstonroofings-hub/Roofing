@@ -67,6 +67,7 @@ export interface BusinessConfig {
   reviews: VerifiedReview[];
   socialLinks: SocialLink[];
   googleBusinessProfile: string;
+  gaMeasurementId: string;
   cloudflareAnalyticsToken: string;
   emergency24x7Confirmed: boolean;
   /**
@@ -246,6 +247,8 @@ export const business: BusinessConfig = {
   socialLinks: [...envSocialLinks],
   googleBusinessProfile:
     process.env.NEXT_PUBLIC_GOOGLE_BUSINESS_PROFILE?.trim() || "",
+  gaMeasurementId:
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "G-YPNJ6W0BL8",
   cloudflareAnalyticsToken:
     process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN?.trim() ||
     "aa72a2abc08547659ddbaa7242312659",

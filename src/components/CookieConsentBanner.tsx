@@ -2,15 +2,18 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { business } from "@/config/business";
 import {
   getStoredConsent,
   setStoredConsent,
   subscribeConsent,
 } from "@/lib/analytics";
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "";
+const GA_ID = business.gaMeasurementId;
 
 export function CookieConsentBanner() {
+  const pathname = usePathname() || "/";
   const status = useSyncExternalStore(
     subscribeConsent,
     getStoredConsent,
@@ -27,7 +30,9 @@ export function CookieConsentBanner() {
 
   // When GA4 is not configured (e.g. Stage 1 static launch), no analytics cookies
   // are loaded—keep the mobile bottom bar unobstructed unless opened from the footer.
-  const visible = manuallyOpened || (Boolean(GA_ID) && status === "unset");
+  const visible =
+    !pathname.startsWith("/admin") &&
+    (manuallyOpened || (Boolean(GA_ID) && status === "unset"));
   if (!visible) return null;
 
   const choose = (next: "granted" | "denied") => {
