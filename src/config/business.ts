@@ -67,6 +67,7 @@ export interface BusinessConfig {
   reviews: VerifiedReview[];
   socialLinks: SocialLink[];
   googleBusinessProfile: string;
+  cloudflareAnalyticsToken: string;
   emergency24x7Confirmed: boolean;
   /**
    * "whatsapp" = Stage 1 static-friendly flow (formats form fields directly into WhatsApp).
@@ -245,6 +246,9 @@ export const business: BusinessConfig = {
   socialLinks: [...envSocialLinks],
   googleBusinessProfile:
     process.env.NEXT_PUBLIC_GOOGLE_BUSINESS_PROFILE?.trim() || "",
+  cloudflareAnalyticsToken:
+    process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN?.trim() ||
+    "aa72a2abc08547659ddbaa7242312659",
   emergency24x7Confirmed: false,
   quoteMode: "whatsapp",
 };

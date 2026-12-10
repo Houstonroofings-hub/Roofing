@@ -13,6 +13,7 @@
     "NEXT_PUBLIC_BUSINESS_NAME": "Houston Roofing",
     "NEXT_PUBLIC_BUSINESS_PHONE": "+44 7881 108847",
     "NEXT_PUBLIC_BUSINESS_WHATSAPP": "+44 7881 108847",
-    "NEXT_PUBLIC_BUSINESS_EMAIL": "jordan@houstonroofings.co.uk"
+    "NEXT_PUBLIC_BUSINESS_EMAIL": "jordan@houstonroofings.co.uk",
+    "NEXT_PUBLIC_CF_ANALYTICS_TOKEN": "aa72a2abc08547659ddbaa7242312659"
   }
 }

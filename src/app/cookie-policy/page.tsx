@@ -41,7 +41,16 @@ export default function CookiePolicyPage() {
 
           <section className="space-y-2">
             <h2 className="font-heading font-bold text-xl text-[#172A3A]">
-              2. Optional Analytics Cookies (Google Analytics 4)
+              2. Cookie-Free Website Traffic Measurement (Cloudflare Web Analytics)
+            </h2>
+            <p>
+              We use Cloudflare Web Analytics to understand aggregate page visits, load performance, and referring sources without setting cookies, storing persistent identifiers, or tracking individual visitors across websites.
+            </p>
+          </section>
+
+          <section className="space-y-2">
+            <h2 className="font-heading font-bold text-xl text-[#172A3A]">
+              3. Optional Analytics Cookies (Google Analytics 4)
             </h2>
             <p>
               When configured via <code className="break-all">NEXT_PUBLIC_GA_MEASUREMENT_ID</code> and only if you choose &ldquo;Accept Analytics&rdquo;, Google Analytics 4 may set cookies (such as <code>_ga</code>) to measure page visits and engagement events including WhatsApp clicks, phone clicks, and quote form submissions.
@@ -53,7 +62,7 @@ export default function CookiePolicyPage() {
 
           <section className="space-y-2">
             <h2 className="font-heading font-bold text-xl text-[#172A3A]">
-              3. Managing Your Preferences
+              4. Managing Your Preferences
             </h2>
             <p>
               You can update your choice at any time using the &ldquo;Cookie Preferences&rdquo; link in the website footer, or clear site data in your browser settings. For more detail on how enquiry data is handled, see our{" "}
