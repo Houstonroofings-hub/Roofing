@@ -7,6 +7,7 @@ import { FAQAccordion } from "@/components/FAQAccordion";
 import { ProjectCard } from "@/components/ProjectCard";
 import { CTASection } from "@/components/CTASection";
 import { PhoneLink } from "@/components/PhoneLink";
+import { TrackedLink } from "@/components/TrackedLink";
 import { WhatsAppActionLink } from "@/components/WhatsAppActionLink";
 import { ArrowRightIcon } from "@/components/Icons";
 import {
@@ -71,13 +72,16 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
               {service.heroSubcopy}
             </p>
             <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3.5">
-              <Link
+              <TrackedLink
                 href={`/contact/?service=${encodeURIComponent(service.shortTitle)}#quote-form`}
+                placement="service_hero"
+                label="Request a Quote"
+                serviceCategory={service.slug}
                 className="inline-flex items-center justify-center gap-2 bg-[#D9A441] hover:bg-[#C38F2E] text-[#172A3A] font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors"
               >
                 <span>Request a Quote</span>
                 <ArrowRightIcon className="w-4 h-4" />
-              </Link>
+              </TrackedLink>
               <WhatsAppActionLink
                 context={service.whatsappContext}
                 placement="service_hero"
@@ -130,12 +134,15 @@ export function ServicePageTemplate({ service }: ServicePageTemplateProps) {
                 Send your postcode and safe ground-level photos on WhatsApp, or book an assessment through our quote form.
               </p>
               <div className="mt-5 space-y-2.5">
-                <Link
+                <TrackedLink
                   href={`/contact/?service=${encodeURIComponent(service.shortTitle)}#quote-form`}
+                  placement="service_sidebar"
+                  label="Request a Written Quote"
+                  serviceCategory={service.slug}
                   className="w-full inline-flex items-center justify-center bg-[#D9A441] hover:bg-[#C38F2E] text-[#172A3A] font-semibold text-sm py-3 rounded-sm transition-colors"
                 >
                   Request a Written Quote
-                </Link>
+                </TrackedLink>
                 <WhatsAppActionLink
                   context={service.whatsappContext}
                   placement="service_sidebar"

@@ -1,7 +1,7 @@
-import Link from "next/link";
 import type { WhatsAppContextKey } from "@/lib/whatsapp";
 import { ArrowRightIcon } from "@/components/Icons";
 import { PhoneLink } from "@/components/PhoneLink";
+import { TrackedLink } from "@/components/TrackedLink";
 import { WhatsAppActionLink } from "@/components/WhatsAppActionLink";
 
 interface CTASectionProps {
@@ -33,13 +33,16 @@ export function CTASection({
         </p>
 
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-          <Link
+          <TrackedLink
             href="/contact/#quote-form"
+            placement="final_cta"
+            label="Request a Quote"
+            serviceCategory={whatsappContext}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#D9A441] hover:bg-[#C38F2E] text-[#172A3A] font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors"
           >
             <span>Request a Quote</span>
             <ArrowRightIcon className="w-4 h-4" />
-          </Link>
+          </TrackedLink>
 
           <PhoneLink
             placement="final_cta"

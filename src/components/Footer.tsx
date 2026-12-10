@@ -2,16 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { business, getDisplayName } from "@/config/business";
 import { SERVICES } from "@/data/services";
-import { trackEvent } from "@/lib/analytics";
+import { EmailLink } from "@/components/EmailLink";
 import { PhoneLink } from "@/components/PhoneLink";
 import { SocialPresenceLinks } from "@/components/SocialPresenceLinks";
 import { WhatsAppActionLink } from "@/components/WhatsAppActionLink";
 
 export function Footer() {
-  const pathname = usePathname() || "/";
 
   const openCookiePreferences = () => {
     window.dispatchEvent(new CustomEvent("open-cookie-preferences"));
@@ -132,26 +130,12 @@ export function Footer() {
                   className="inline-flex items-center gap-2 text-[#FFFFFF] hover:text-[#D9A441] font-medium transition-colors cursor-pointer"
                 />
               </div>
-              {business.email ? (
-                <div>
-                  <a
-                    href={`mailto:${business.email}`}
-                    onClick={() =>
-                      trackEvent("email_click", {
-                        page_path: pathname,
-                        placement: "footer",
-                      })
-                    }
-                    className="hover:text-[#FFFFFF] underline underline-offset-4 transition-colors"
-                  >
-                    {business.email}
-                  </a>
-                </div>
-              ) : (
-                <p className="text-xs text-[#94A3B8]">
-                  Business email: pending confirmation
-                </p>
-              )}
+              <div>
+                <EmailLink
+                  placement="footer"
+                  className="hover:text-[#FFFFFF] underline underline-offset-4 transition-colors"
+                />
+              </div>
 
               {business.address && (
                 <p className="text-xs text-[#94A3B8]">{business.address}</p>

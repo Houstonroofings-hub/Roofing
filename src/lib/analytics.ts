@@ -5,13 +5,17 @@ export type AnalyticsEventName =
   | "quote_form_submit"
   | "email_click"
   | "service_page_view"
-  | "project_view";
+  | "project_view"
+  | "cta_click"
+  | "faq_toggle";
 
 export interface AnalyticsEventParams {
   page_path: string;
   service_category?: string;
   placement?: string;
   project_slug?: string;
+  target_path?: string;
+  label?: string;
   configured?: boolean;
 }
 

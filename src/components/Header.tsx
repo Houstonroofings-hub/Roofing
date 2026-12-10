@@ -12,6 +12,7 @@ import {
   MenuIcon,
 } from "@/components/Icons";
 import { PhoneLink } from "@/components/PhoneLink";
+import { TrackedLink } from "@/components/TrackedLink";
 import { WhatsAppActionLink } from "@/components/WhatsAppActionLink";
 
 export function Header() {
@@ -210,12 +211,14 @@ export function Header() {
             unconfirmedFallbackText="Enquire by Phone"
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#E2E8F0] hover:text-[#D9A441] transition-colors"
           />
-          <Link
+          <TrackedLink
             href="/contact/#quote-form"
+            placement="header_desktop"
+            label="Request a Quote"
             className="inline-flex items-center justify-center bg-[#D9A441] hover:bg-[#C38F2E] text-[#172A3A] font-semibold text-sm px-4 py-2.5 rounded-sm transition-colors"
           >
             Request a Quote
-          </Link>
+          </TrackedLink>
         </div>
 
         {/* Mobile Actions + Menu Button */}
@@ -316,12 +319,14 @@ export function Header() {
           </Link>
 
           <div className="pt-4 space-y-2.5">
-            <Link
+            <TrackedLink
               href="/contact/#quote-form"
+              placement="mobile_drawer"
+              label="Request a Free Quote"
               className="w-full inline-flex items-center justify-center bg-[#D9A441] text-[#172A3A] font-semibold text-sm py-3 rounded-sm"
             >
               Request a Free Quote
-            </Link>
+            </TrackedLink>
             <div className="grid grid-cols-2 gap-2.5">
               <PhoneLink
                 placement="mobile_drawer"

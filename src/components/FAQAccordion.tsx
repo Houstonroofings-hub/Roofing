@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import type { FAQItem } from "@/data/faqs";
+import { trackEvent } from "@/lib/analytics";
 import { ChevronDownIcon } from "@/components/Icons";
 
 interface FAQAccordionProps {
@@ -13,6 +15,7 @@ export function FAQAccordion({
   items,
   defaultOpenFirst = true,
 }: FAQAccordionProps) {
+  const pathname = usePathname() || "/";
   const [openIndex, setOpenIndex] = useState<number | null>(
     defaultOpenFirst ? 0 : null
   );
@@ -32,7 +35,17 @@ export function FAQAccordion({
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                onClick={() => setOpenIndex(isOpen ? null : idx)}
+                onClick={() => {
+                  const nextOpen = !isOpen;
+                  setOpenIndex(nextOpen ? idx : null);
+                  if (nextOpen) {
+                    trackEvent("faq_toggle", {
+                      page_path: pathname,
+                      placement: "faq_accordion",
+                      label: item.question,
+                    });
+                  }
+                }}
                 className="w-full py-4 text-left flex items-center justify-between gap-4 cursor-pointer group"
               >
                 <span className="font-heading font-semibold text-base text-[#172A3A] group-hover:text-[#243B50]">

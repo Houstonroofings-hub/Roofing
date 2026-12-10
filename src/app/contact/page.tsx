@@ -4,6 +4,7 @@ import { business, getDisplayName } from "@/config/business";
 import { buildPageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactForm } from "@/components/ContactForm";
+import { EmailLink } from "@/components/EmailLink";
 import { PhoneLink } from "@/components/PhoneLink";
 import {
   getConfiguredOnlineProfiles,
@@ -99,12 +100,10 @@ export default function ContactPage() {
                   Business Email
                 </span>
                 {business.email ? (
-                  <a
-                    href={`mailto:${business.email}`}
+                  <EmailLink
+                    placement="contact_page"
                     className="mt-1.5 inline-block text-sm font-semibold text-[#172A3A] underline underline-offset-4"
-                  >
-                    {business.email}
-                  </a>
+                  />
                 ) : (
                   <p className="mt-1.5 text-sm text-[#525D66]">
                     Pending confirmation in <code>src/config/business.ts</code>
